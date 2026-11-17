@@ -2,42 +2,110 @@
 
 | Language Versioner | .zshrc Needed | Language Version | Alias Needed | Install & Build Tool |
 | ------------------ | ------------- | ---------------- | ------------ | -------------------- |
-| SDK Man            | Yes           | SDK Man          | No           | maven                |
+| SDKMAN             | Yes           | SDKMAN           | No           | Maven                |
 
-## SDK Man
+## SDKMAN
 
-- List out what versions of software is installed on machine from SDK Man
+SDKMAN installs and switches between versions of Java, Maven and other JVM tools. Its lines must
+stay at the very end of `~/.zshrc`.
+
+We use **Amazon Corretto** (`-amzn` identifiers) everywhere: locally, in pipelines and in
+production, so every environment runs the same JDK.
+
+### Versions in use and installed
+
+- Show the versions currently in use, for every tool
 
 ```bash
 sdk current
 ```
 
-- List out all versions of specific software that are available from SDK Man
+- Show the Java version currently in use
+
+```bash
+sdk current java
+```
+
+- List all Java versions available, with installed ones marked `installed` and the one in use
+  marked `>>>`. Corretto versions are listed under "Amazon"
 
 ```bash
 sdk list java
 ```
 
-- List out all versions of all software that are available from SDK Man
+- List all tools SDKMAN can install
 
 ```bash
 sdk list
 ```
 
-- Install a different version of Java then the latest
+### Installing and switching
+
+- Install a specific Corretto version. The identifier is `version-amzn`, as shown in
+  `sdk list java`
 
 ```bash
-sdk install java x.y.z-amzn
+sdk install java 25.0.1-amzn
 ```
 
-- Update current software version to latest i.e. Java released some patches
+- Use an installed version in the current shell session only
 
 ```bash
-sdk upgrade java
+sdk use java 25.0.1-amzn
 ```
 
-- Use an installed version of Java
+- Set the default version for new shell sessions
 
 ```bash
-TBD
+sdk default java 25.0.1-amzn
 ```
+
+- Remove a version you no longer need
+
+```bash
+sdk uninstall java 21.0.5-amzn
+```
+
+- Patch releases: install the new patch explicitly, make it the default, then remove the old one.
+  Avoid `sdk upgrade java`: it moves to SDKMAN's default Java, which is a different vendor
+  (Temurin) and possibly a newer major version.
+
+### Project versions
+
+- Projects declare the Java and build tool versions they support in their build files, not in
+  tool-specific files, so they build the same however Java was installed.
+- Maven projects check the versions with the Maven Enforcer plugin (`requireMavenVersion`,
+  `requireJavaVersion`). Building with an unsupported version fails immediately with a clear
+  message; switch with `sdk use` or `sdk default` and build again.
+- Gradle projects use the Gradle Wrapper (`./gradlew`) for the Gradle version, and a Java toolchain
+  in the build file for the JDK, including the vendor (`JvmVendorSpec.AMAZON`).
+- Install a global Maven through SDKMAN
+
+```bash
+sdk install maven
+```
+
+### Housekeeping
+
+- Refresh the list of available versions
+
+```bash
+sdk update
+```
+
+- Update SDKMAN itself
+
+```bash
+sdk selfupdate
+```
+
+- Clear SDKMAN's download caches
+
+```bash
+sdk flush
+```
+
+### IntelliJ
+
+- IntelliJ detects SDKMAN's JDKs. To add one by hand, point it to
+  `~/.sdkman/candidates/java/<identifier>`.
