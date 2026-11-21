@@ -1,48 +1,88 @@
 # Python
 
-We are using Brew installed Python for the global level of Python tasks i.e. anywhere on the Mac not specific to a project/repo. For project/repo specific install and build process, refer to the [Conda](#conda) section.
+We use Homebrew's Python for global Python tasks, meaning anywhere on the Mac outside a
+project/repo. For project/repo-specific installs and builds, see [Conda](#conda).
 
 | Language Versioner | .zshrc Needed | Language Version | Alias Needed | Install & Build Tool |
 | ------------------ | ------------- | ---------------- | ------------ | -------------------- |
-| Brew               | No            | Brew             | No           | N/A                  |
+| Brew               | Yes (PATH)    | Brew             | No           | N/A                  |
 
 ## Globally Available Python
 
-### List out what versions of Python are available to install
+Homebrew installs Python as `python3` and `python3.XX`, but not as plain `python`. To get `python`
+and `pip`, `~/.zshrc` puts Homebrew's unversioned commands on the `PATH`:
 
-The trailing dot/period is needed to narrow down just to Python packages.
+```bash
+export PATH="$(brew --prefix python)/libexec/bin:$PATH"
+```
+
+`brew --prefix python` resolves to whichever version Homebrew currently treats as its default
+Python, so `python` follows it automatically after `brew upgrade`. Because this is a `PATH` entry
+rather than an alias, scripts and other tools find `python` too, and an activated Conda environment
+still takes precedence, since activation puts the environment's own Python first.
+
+### Show the Python in use
+
+```bash
+python --version
+which python
+```
+
+`which python` shows where it comes from: Homebrew's folder normally, or `./venv` inside an
+activated Conda environment.
+
+### Show which version Homebrew treats as its default Python
+
+```bash
+brew info python
+```
+
+### List the versions of Python available to install
+
+The trailing dot narrows the search to Python versions.
 
 ```bash
 brew search python@3.
 ```
 
-### List the current version of Python that is set for use
-
-- Outside of a Conda env, we are not using an alias and require the full `python3` naming convention. This is because the .zshrc file's alias and the conda environment's alias clash.
+### Update to the latest patch release
 
 ```bash
-python3 --version
+brew upgrade python
 ```
 
-### Update current Python version to latest i.e. Python released some patches
+When Homebrew moves its default to a new minor version (for example 3.15 to 3.16), `brew upgrade`
+installs it and `python` follows.
 
-```bash
-brew upgrade
-```
+### Install another version alongside the default
 
-### Install a different version of Python then the latest
+It's available as `python3.XX`, while `python` stays the default.
 
 ```bash
 brew install python@3.XX
 ```
 
+### Packages
+
+Homebrew's Python is externally managed: `pip install` into it is refused with an
+"externally-managed-environment" error. That's intentional, because packages installed there break
+on the next `brew upgrade`. Install packages into a project environment instead.
+
 ## Conda
 
 | Language Versioner | .zshrc Needed      | Language Version | Alias Needed | Install & Build Tool |
 | ------------------ | ------------------ | ---------------- | ------------ | -------------------- |
-| Conda              | No, see note below | Conda commands   | No           | TBD                  |
+| Conda              | No, see note below | Conda commands   | Yes          | conda, pip           |
 
-**_NOTE:_** .zshrc is modified during the initial Conda installation/init process. It is not adjusted afterwards.
+**_NOTE:_** `.zshrc` is modified during the initial Conda installation/init process. It is not
+adjusted afterwards.
+
+Conda doesn't activate its `base` environment in new terminals, so it only affects a terminal once a
+project environment is activated. If that ever changes:
+
+```bash
+conda config --set auto_activate_base false
+```
 
 ### Update Conda to the latest version
 
@@ -52,7 +92,7 @@ conda update conda
 conda --version
 ```
 
-### List out what versions of Python are available
+### List the versions of Python available
 
 ```bash
 conda search python
@@ -60,20 +100,39 @@ conda search python
 
 ### Environments
 
-### Create and activate a Conda environment
+Each project keeps its environment in a `venv` folder in its root, with its own Python version and
+packages.
+
+### Create, activate and deactivate an environment
 
 Using aliases
 
 ```bash
 condac
 condaa
+condad
 ```
 
-Using the commands behind the above aliases
+Using the commands behind the aliases
 
 ```bash
-conda create -p venv/ python=3.13
-conda activate venv/
+conda create --prefix venv/ python=3.13
+conda activate ./venv
+conda deactivate
+```
+
+### Install the packages from a requirements file
+
+**_NOTE:_** Activate the environment first.
+
+```bash
+pipir
+```
+
+Which runs
+
+```bash
+pip install -r requirements.txt
 ```
 
 ### Creating a replicable environment
@@ -90,22 +149,33 @@ Instantiating an environment from an environment file
 conda env create --prefix ./venv -f environment.yml
 ```
 
-### Updating (read upgrading minor version) python within an active Conda environment
+### Remove an environment
 
-**_NOTE:_** The specific environment will need to be activated first.
+```bash
+conda env remove --prefix ./venv
+```
 
-This will take the Python version all the way to the highest supported within that environment i.e. if current version is 3.10, the below command will take the Python version up to 3.13
+### Update Python to the latest patch release within an active environment
+
+**_NOTE:_** Activate the environment first.
+
+Stays on the same minor version, e.g. from 3.13.0 to the latest 3.13.X.
 
 ```bash
 conda update python
 ```
 
-### Upgrading (read upgrading patch version) python within an active Conda environment
+### Upgrade Python to a different minor version within an active environment
 
-**_NOTE:_** The specific environment will need to be activated first.
+**_NOTE:_** Activate the environment first.
 
-This will take the Python version all the way to the highest patched version within that environment i.e. if current version is 3.13.0, the below command will take the Python version up to 3.13.X
+Moves to the stated version, e.g. from 3.10 to 3.13. Packages are re-resolved for the new version.
 
 ```bash
 conda install python=3.13
 ```
+
+## Later
+
+For projects that don't need Conda's scientific packages, uv is a lighter alternative: it manages
+Python versions and per-project environments, and installs packages much faster.
