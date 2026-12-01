@@ -1,6 +1,6 @@
 # PostgreSQL
 
-| Versioner         | .zshrc Needed   | Version Source            | Alias Needed | Install & Build Tool |
+| Provided By       | .zshrc Needed   | Version Source            | Alias Needed | Install & Build Tool |
 | ----------------- | --------------- | ------------------------- | ------------ | -------------------- |
 | Podman containers | Only for `psql` | The project's test config | No           | N/A                  |
 

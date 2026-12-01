@@ -3,9 +3,9 @@
 We use Homebrew's Python for global Python tasks, meaning anywhere on the Mac outside a
 project/repo. For project/repo-specific installs and builds, see [Conda](#conda).
 
-| Language Versioner | .zshrc Needed | Language Version | Alias Needed | Install & Build Tool |
-| ------------------ | ------------- | ---------------- | ------------ | -------------------- |
-| Brew               | Yes (PATH)    | Brew             | No           | N/A                  |
+| Installed By | .zshrc Needed | Version Manager | Alias Needed | Install & Build Tool |
+| ------------ | ------------- | --------------- | ------------ | -------------------- |
+| Brew         | Yes (PATH)    | Brew            | No           | N/A                  |
 
 ## Globally Available Python
 
@@ -70,9 +70,9 @@ on the next `brew upgrade`. Install packages into a project environment instead.
 
 ## Conda
 
-| Language Versioner | .zshrc Needed      | Language Version | Alias Needed | Install & Build Tool |
-| ------------------ | ------------------ | ---------------- | ------------ | -------------------- |
-| Conda              | No, see note below | Conda commands   | Yes          | conda, pip           |
+| Installed By | .zshrc Needed      | Version Manager | Alias Needed | Install & Build Tool |
+| ------------ | ------------------ | --------------- | ------------ | -------------------- |
+| Conda        | No, see note below | Conda commands  | Yes          | conda, pip           |
 
 **_NOTE:_** `.zshrc` is modified during the initial Conda installation/init process. It is not
 adjusted afterwards.

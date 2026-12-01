@@ -1,8 +1,8 @@
 # Node.js
 
-| Language Versioner | .zshrc Needed | Language Version | Alias Needed | Install & Build Tool |
-| ------------------ | ------------- | ---------------- | ------------ | -------------------- |
-| Brew and .zshrc    | Yes           | fnm              | No           | npm                  |
+| Installed By    | .zshrc Needed | Version Manager | Alias Needed | Install & Build Tool |
+| --------------- | ------------- | --------------- | ------------ | -------------------- |
+| Brew and .zshrc | Yes           | fnm             | No           | npm                  |
 
 ## fnm (Fast Node Manager)
 

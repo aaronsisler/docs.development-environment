@@ -1,8 +1,8 @@
 # Java
 
-| Language Versioner | .zshrc Needed | Language Version | Alias Needed | Install & Build Tool |
-| ------------------ | ------------- | ---------------- | ------------ | -------------------- |
-| SDKMAN             | Yes           | SDKMAN           | No           | Maven                |
+| Installed By | .zshrc Needed | Version Manager | Alias Needed | Install & Build Tool |
+| ------------ | ------------- | --------------- | ------------ | -------------------- |
+| SDKMAN       | Yes           | SDKMAN          | No           | Maven                |
 
 ## SDKMAN
 

@@ -5,12 +5,12 @@
 ## What A Section Should Contain
 
 - Header
-- Language Versioner
-  - What manages the version of the language "versioner" e.g. Brew manages NVM, SDK Man is self updating.
-- Language Version
-  - What manages the version of language e.g. NVM for NodeJs, SDK Man for Java, etc.
+- Installed By
+  - What installs and updates the version manager, e.g. Brew installs fnm, SDKMAN updates itself.
+- Version Manager
+  - The tool that installs and switches between language versions, e.g. fnm for Node.js, SDKMAN for Java.
 - Install & Build Tool
-  - What install/build tool is used per language e.g. gradle for Java, yarn for NodeJs
+  - The tool that installs dependencies and builds the project, e.g. Maven for Java, npm for Node.js.
 
 ## Languages
 
@@ -21,3 +21,7 @@
 ## Data Storage
 
 - [PostgreSQL](./data-storage/postgresql.md)
+
+## Shell
+
+- [Shell](./shell/README.md)
