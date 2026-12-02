@@ -87,6 +87,14 @@ alias openrc="open -e ~/.zshrc"
 alias sourcerc="exec zsh"
 
 # =============================================================================
+# Homebrew
+# =============================================================================
+
+# --greedy also upgrades self-updating casks (IntelliJ, DBeaver) that brew skips by default
+alias brewup="brew upgrade --greedy"
+alias brewl="brew list"
+
+# =============================================================================
 # Maven
 # =============================================================================
 
