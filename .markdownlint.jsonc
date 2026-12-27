@@ -1,0 +1,9 @@
+{
+  "default": true,
+  // Don't enforce a line length on prose; Prettier leaves wrapping alone by default
+  "MD013": false,
+  // Allow the same heading text in different sections (e.g. "Install" under macOS and Windows)
+  "MD024": { "siblings_only": true },
+  // Allow inline HTML such as <kbd> or <details>
+  "MD033": false
+}

@@ -1,0 +1,21 @@
+{
+  "editor.formatOnSave": true,
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    },
+    // Markdown uses trailing double spaces as a line break, so keep them
+    "files.trimTrailingWhitespace": false
+  },
+
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml",
+    "editor.tabSize": 2
+  },
+  "xml.format.splitAttributes": "preserve",
+  "xml.format.maxLineWidth": 0
+}
