@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schema for <system_prompt> XML prompt templates.
+  Bound to prompt files with xml.fileAssociations in .vscode/settings.json.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- =========================================================================
+       Shared types
+       ========================================================================= -->
+
+  <xs:simpleType name="nonEmptyText">
+    <xs:annotation>
+      <xs:documentation>Text that is not blank (whitespace alone is rejected).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- =========================================================================
+       Root
+       ========================================================================= -->
+
+  <xs:element name="system_prompt">
+    <xs:annotation>
+      <xs:documentation>A system prompt. Sections must appear in this order: role, goal, project_context, instructions, constraints, examples, output_format.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+
+        <xs:element name="role" type="nonEmptyText">
+          <xs:annotation>
+            <xs:documentation>Required. Who the model is acting as, e.g. "You are a Principal Backend Software Engineer..."</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+
+        <xs:element name="goal" type="nonEmptyText">
+          <xs:annotation>
+            <xs:documentation>Required. What this prompt should accomplish.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+
+        <xs:element name="project_context" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Optional. Technical context: stack, architecture and existing code.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tech_stack" type="nonEmptyText" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Languages, frameworks and versions. Keep versions current for the target project.</xs:documentation>
+                </xs:annotation>
+              </xs:element>
+              <xs:element name="architecture" type="nonEmptyText" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Architectural style and the boundaries the code must respect.</xs:documentation>
+                </xs:annotation>
+              </xs:element>
+              <xs:element name="existing_code" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>Relevant existing code, wrapped in CDATA. Repeat for multiple files; use the optional path attribute to name each file.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="nonEmptyText">
+                      <xs:attribute name="path" type="nonEmptyText" use="optional">
+                        <xs:annotation>
+                          <xs:documentation>File path of this code, e.g. src/main/java/.../OrderRepository.java</xs:documentation>
+                        </xs:annotation>
+                      </xs:attribute>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="instructions">
+          <xs:annotation>
+            <xs:documentation>Required. Ordered steps for the model to follow; at least one step.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="step" type="nonEmptyText" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>One step, in the order it should be done.</xs:documentation>
+                </xs:annotation>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="constraints" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Optional. Rules the response must follow; at least one constraint if present.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="constraint" type="nonEmptyText" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>One rule, stated as a direct instruction.</xs:documentation>
+                </xs:annotation>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="examples" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Optional. Input/output pairs showing the expected result; at least one example if present.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="example" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>One example: an input followed by its output.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="input" type="nonEmptyText">
+                      <xs:annotation>
+                        <xs:documentation>The request, as the model would receive it.</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="output" type="nonEmptyText">
+                      <xs:annotation>
+                        <xs:documentation>The expected response. Wrap code in CDATA.</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="output_format" type="nonEmptyText">
+          <xs:annotation>
+            <xs:documentation>Required. How the response should be structured.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

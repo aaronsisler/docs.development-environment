@@ -17,5 +17,14 @@
     "editor.tabSize": 2
   },
   "xml.format.splitAttributes": "preserve",
-  "xml.format.maxLineWidth": 0
+  "xml.format.maxLineWidth": 0,
+  // Don't flag XML files that don't reference a DTD or XML Schema
+  "xml.validation.noGrammar": "ignore",
+  // Validate full prompt templates (*.prompt.xml) against the prompt schema
+  "xml.fileAssociations": [
+    {
+      "pattern": "prompts/**/*.prompt.xml",
+      "systemId": "prompts/schemas/system-prompt.xsd"
+    }
+  ]
 }
