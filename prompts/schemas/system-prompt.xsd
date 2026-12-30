@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Schema for <system_prompt> XML prompt templates.
-  Bound to prompt files with xml.fileAssociations in .vscode/settings.json.
+  Bound to *.prompt.xml files with xml.fileAssociations in .vscode/settings.json.
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
@@ -47,16 +47,63 @@
           </xs:annotation>
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="tech_stack" type="nonEmptyText" minOccurs="0">
+
+              <xs:element name="tech_stack" minOccurs="0">
                 <xs:annotation>
-                  <xs:documentation>Languages, frameworks and versions. Keep versions current for the target project.</xs:documentation>
+                  <xs:documentation>Languages, frameworks, tools and versions; at least one technology. Keep versions current for the target project.</xs:documentation>
                 </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="technology" maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>One technology, e.g. &lt;technology name="Java" version="25"/&gt;.</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="name" type="nonEmptyText" use="required">
+                          <xs:annotation>
+                            <xs:documentation>Name of the technology, e.g. Spring Boot.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="version" type="nonEmptyText" use="optional">
+                          <xs:annotation>
+                            <xs:documentation>Version, e.g. 4.0 or 4.x. Leave out when it doesn't matter.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
               </xs:element>
-              <xs:element name="architecture" type="nonEmptyText" minOccurs="0">
+
+              <xs:element name="architecture" minOccurs="0">
                 <xs:annotation>
-                  <xs:documentation>Architectural style and the boundaries the code must respect.</xs:documentation>
+                  <xs:documentation>Architectural style, followed by an optional rules list.</xs:documentation>
                 </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="style" type="nonEmptyText">
+                      <xs:annotation>
+                        <xs:documentation>Required. The architectural style, e.g. Hexagonal Architecture (Ports and Adapters).</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="rules" minOccurs="0">
+                      <xs:annotation>
+                        <xs:documentation>Optional. The boundaries this style requires: where code goes and what may depend on what; at least one rule if present.</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="rule" type="nonEmptyText" maxOccurs="unbounded">
+                            <xs:annotation>
+                              <xs:documentation>One architectural rule or boundary, stated as a direct instruction.</xs:documentation>
+                            </xs:annotation>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
               </xs:element>
+
               <xs:element name="existing_code" minOccurs="0" maxOccurs="unbounded">
                 <xs:annotation>
                   <xs:documentation>Relevant existing code, wrapped in CDATA. Repeat for multiple files; use the optional path attribute to name each file.</xs:documentation>
@@ -73,6 +120,7 @@
                   </xs:simpleContent>
                 </xs:complexType>
               </xs:element>
+
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -136,10 +184,30 @@
           </xs:complexType>
         </xs:element>
 
-        <xs:element name="output_format" type="nonEmptyText">
+        <xs:element name="output_format">
           <xs:annotation>
-            <xs:documentation>Required. How the response should be structured.</xs:documentation>
+            <xs:documentation>Required. The sections of the response, in the order they should appear; at least one section.</xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="section" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>One section of the response: its heading in the name attribute and what it should contain as the text.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="nonEmptyText">
+                      <xs:attribute name="name" type="nonEmptyText" use="required">
+                        <xs:annotation>
+                          <xs:documentation>Heading for this section, e.g. Design Notes.</xs:documentation>
+                        </xs:annotation>
+                      </xs:attribute>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
         </xs:element>
 
       </xs:sequence>

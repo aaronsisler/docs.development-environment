@@ -23,8 +23,8 @@
   // Validate full prompt templates (*.prompt.xml) against the prompt schema
   "xml.fileAssociations": [
     {
-      "pattern": "prompts/**/*.prompt.xml",
-      "systemId": "prompts/schemas/system-prompt.xsd"
+      "pattern": "prompts/*.prompt.xml",
+      "systemId": "${workspaceFolder}/prompts/schemas/system-prompt.xsd"
     }
   ]
 }
