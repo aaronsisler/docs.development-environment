@@ -1,0 +1,30 @@
+{
+  "editor.formatOnSave": true,
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    },
+    // Markdown uses trailing double spaces as a line break, so keep them
+    "files.trimTrailingWhitespace": false
+  },
+
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml",
+    "editor.tabSize": 2
+  },
+  "xml.format.splitAttributes": "preserve",
+  "xml.format.maxLineWidth": 0,
+  // Don't flag XML files that don't reference a DTD or XML Schema
+  "xml.validation.noGrammar": "ignore",
+  // Validate full prompt templates (*.prompt.xml) against the prompt schema
+  "xml.fileAssociations": [
+    {
+      "pattern": "prompts/*.prompt.xml",
+      "systemId": "${workspaceFolder}/prompts/schemas/system-prompt.xsd"
+    }
+  ]
+}

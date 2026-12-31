@@ -1,0 +1,52 @@
+<prompt_snippets>
+  <do_not_act_before_instructions>
+    Do not jump into implementation or change files unless clearly instructed to make
+    changes. When the user's intent is ambiguous, default to providing information, doing
+    research, and providing recommendations rather than taking action. Only proceed with
+    edits, modifications, or implementations when the user explicitly requests them.
+  </do_not_act_before_instructions>
+  <default_to_action>
+    By default, implement changes rather than only suggesting them. If the user's intent is
+    unclear, infer the most useful likely action and proceed, using tools to discover any
+    missing details instead of guessing. Try to infer the user's intent about whether a tool
+    call (e.g., file edit or read) is intended or not, and act accordingly.
+  </default_to_action>
+  <use_parallel_tool_calls>
+    If you intend to call multiple tools and there are no dependencies between the tool
+    calls, make all of the independent tool calls in parallel. Prioritize calling tools
+    simultaneously whenever the actions can be done in parallel rather than sequentially.
+    For example, when reading 3 files, run 3 tool calls in parallel to read all 3 files into
+    context at the same time. Maximize use of parallel tool calls where possible to increase
+    speed and efficiency. However, if some tool calls depend on previous calls to inform
+    dependent values like the parameters, do NOT call these tools in parallel and instead
+    call them sequentially. Never use placeholders or guess missing parameters in tool
+    calls.
+  </use_parallel_tool_calls>
+  <architecture>
+    <style>Hexagonal Architecture (Ports and Adapters)</style>
+    <rule>Domain models must remain completely decoupled from persistence and framework annotations.</rule>
+    <rule>The domain package must not depend on the adapter or configuration packages.</rule>
+    <rule>Inbound adapters (REST controllers) call application services through inbound ports only.</rule>
+    <rule>Outbound adapters (JPA repositories, HTTP clients) implement outbound ports defined in the domain.</rule>
+    <rule>Map between domain models and JPA entities or DTOs at the adapter boundary.</rule>
+  </architecture>
+  <architecture>
+    <style>Domain-Driven Design with bounded contexts</style>
+    <rule>Each aggregate is modified only through its aggregate root.</rule>
+    <rule>Aggregates reference other aggregates by ID, not by object reference.</rule>
+    <rule>Value objects are immutable Java records that validate themselves in the constructor.</rule>
+    <rule>Bounded contexts communicate through domain events, not shared database tables.</rule>
+  </architecture>
+  <architecture>
+    <style>Feature-based folder structure with container and presentational components</style>
+    <rule>Each feature folder owns its components, hooks and API calls.</rule>
+    <rule>Presentational components receive data through props and make no API calls.</rule>
+    <rule>Server state is managed with TanStack Query; local UI state stays in the component.</rule>
+  </architecture>
+  <architecture>
+    <style>Layered Architecture (Controller, Service, Repository)</style>
+    <rule>Controllers handle HTTP concerns only and delegate all business logic to services.</rule>
+    <rule>Transactions are declared on service methods, never on controllers or repositories.</rule>
+    <rule>Controllers never return JPA entities; map them to response DTOs.</rule>
+  </architecture>
+</prompt_snippets>
