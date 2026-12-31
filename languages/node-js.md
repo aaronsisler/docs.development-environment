@@ -149,6 +149,14 @@ one repository. Its commands mirror npm's (`pnpm install`, `pnpm add <package>`,
 
 - Globally installed npm packages (`npm install -g ...`) belong to one Node version. After
   installing a new version, reinstall the global packages you need.
+- If Starship warns that its command to run `node` timed out after `fnm use`, the Node version switch
+  succeeded; Starship's prompt timed out while detecting the version. Increase `command_timeout`
+  (in milliseconds) in `~/.config/starship.toml`, for example:
+
+  ```toml
+  command_timeout = 1000
+  ```
+
 - Folders without a `.nvmrc` or `.node-version` file use the default version.
 - Commit `package-lock.json`. It records the exact version of every dependency, so every machine and
   pipeline installs the same ones.
