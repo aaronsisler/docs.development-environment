@@ -2,7 +2,7 @@
 
 | Installed By    | .zshrc Needed | Version Manager | Alias Needed | Install & Build Tool |
 | --------------- | ------------- | --------------- | ------------ | -------------------- |
-| Brew and .zshrc | Yes           | fnm             | No           | npm                  |
+| Brew and .zshrc | Yes           | fnm             | No           | pnpm                 |
 
 ## fnm (Fast Node Manager)
 
@@ -136,14 +136,45 @@ npm run <script>
 npm outdated
 ```
 
-### pnpm, for later
+## pnpm
 
-If we get back into Node projects regularly, pnpm is worth considering instead of npm: faster
-installs, one shared copy of each package on the machine instead of one per project, stricter
-dependencies (code can't use packages it didn't declare), and strong support for several packages in
-one repository. Its commands mirror npm's (`pnpm install`, `pnpm add <package>`,
-`pnpm run <script>`), and a project records its choice in `package.json`
-(`"packageManager": "pnpm@<version>"`).
+Install pnpm with Homebrew:
+
+```bash
+brew install pnpm
+```
+
+pnpm shares package files between projects while keeping project dependencies isolated. Use the
+project's pinned version in `package.json` (`"packageManager": "pnpm@<version>"`) and commit
+`pnpm-lock.yaml` so installs remain consistent.
+
+pnpm may block dependency build scripts until they are explicitly reviewed and approved. Approvals
+are recorded in `pnpm-workspace.yaml`; approve only packages the project requires.
+
+- Install dependencies exactly as recorded in `pnpm-lock.yaml`
+
+```bash
+pnpm install --frozen-lockfile
+```
+
+- Add a dependency, or a development-only dependency
+
+```bash
+pnpm add <package>
+pnpm add --save-dev <package>
+```
+
+- Run a script defined in `package.json`
+
+```bash
+pnpm run <script>
+```
+
+- Show dependencies with newer versions available
+
+```bash
+pnpm outdated
+```
 
 ## Things to know
 
@@ -158,5 +189,6 @@ one repository. Its commands mirror npm's (`pnpm install`, `pnpm add <package>`,
   ```
 
 - Folders without a `.nvmrc` or `.node-version` file use the default version.
-- Commit `package-lock.json`. It records the exact version of every dependency, so every machine and
-  pipeline installs the same ones.
+- Commit the lockfile for the package manager the project uses (`package-lock.json` for npm or
+  `pnpm-lock.yaml` for pnpm). It records dependency versions so every machine and pipeline installs
+  the same ones.
