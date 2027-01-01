@@ -33,6 +33,10 @@ sdk current java
 sdk list java
 ```
 
+- Find which Corretto releases are LTS by checking the [Amazon Corretto support calendar](https://aws.amazon.com/corretto/faqs/),
+  where releases are marked `LTS`. Then use `sdk list java` to find that major version under
+  "Amazon"; install its `-amzn` identifier.
+
 - List all tools SDKMAN can install
 
 ```bash
